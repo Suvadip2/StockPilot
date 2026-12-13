@@ -14,14 +14,14 @@ StockPilot is a full-stack, multi-tenant Inventory & Business Operations SaaS pl
 
 1. **Authentication & Account Management**: Register, Login, Rotating Refresh Tokens, Forgot/Reset Password, Profile, Active Sessions
 2. **Business & Branch Management**: Multi-tenant business creation, GSTIN, currency/tax settings, branches & warehouses
-3. **Product & Barcode Management**: Catalog CRUD, categories, variants, auto-SKU/barcode generator, printable SVG barcode labels, image upload
+3. **Product & Barcode Management**: Catalog CRUD, categories, variants, auto-SKU/barcode generator, printable SVG barcode labels, product image upload API (`POST /api/products/:id/image`)
 4. **Inventory Control**: Multi-warehouse stock, immutable `inventory_transactions` ledger, stock adjustments (damaged/expired/opening), inter-warehouse transfers, batch/expiry tracking, Smart Reorder Suggestions
 5. **Suppliers & Purchase Orders**: Supplier directory, PO lifecycle, partial & full Goods Receipts (GRNs), purchase returns
 6. **Sales & POS Terminal**: Barcode-ready POS checkout, atomic `SELECT ... FOR UPDATE` stock deduction, GST tax invoices, partial/credit payments, sales returns
 7. **Customers**: Customer profiles, purchase history, credit balances
 8. **Dashboard, Reports & Exports**: Revenue/purchase charts, Profit & Loss estimate, inventory valuation, top sellers, CSV exports
 9. **Employees & Configurable RBAC**: Invite team members, branch assignment, configurable role-permission matrix, audit activity logs
-10. **Notifications, Subscriptions & Super Admin**: Real-time alerts, Starter/Pro/Business plans, usage quotas, support tickets, isolated Super Admin console
+10. **Notifications, Subscriptions & Super Admin**: In-app alerts (backend Socket.IO events + frontend 30s polling), Starter/Pro/Business plans, usage quotas, support tickets, isolated Super Admin console
 
 ## Local Setup
 
@@ -37,6 +37,8 @@ npm run dev
 ```
 
 The API listens on `http://localhost:5000` (`GET /api/health`).
+
+> **Note:** `npm run db:setup` (and `npm run migrate`) runs `database/schema/stockpilot.sql`, which drops and recreates tables. Only run it for fresh setup, not on a database with live data.
 
 ### 2. Frontend
 
